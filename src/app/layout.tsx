@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-ui", subsets: ["latin", "cyrillic"] });
+const manrope = Manrope({ variable: "--font-ui", subsets: ["latin", "cyrillic"] });
 
 export const metadata: Metadata = {
   title: "Тайный Санта — подарки и жеребьёвка",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${inter.variable} h-full antialiased`}>
+    <html lang="ru" className={`${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-(--color-bg) text-(--color-text)">
         {children}
         <Toaster position="bottom-right" richColors />

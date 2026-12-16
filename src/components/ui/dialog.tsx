@@ -22,11 +22,11 @@ export function DialogContent({
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 transition-opacity" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 transition-opacity" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-[min(92vw,480px)] -translate-x-1/2 -translate-y-1/2 rounded-(--radius-lg)",
-          "border border-(--color-border) bg-(--color-bg) p-5 shadow-xl",
+          "neo-raised fixed top-1/2 left-1/2 z-50 w-[min(92vw,480px)] -translate-x-1/2 -translate-y-1/2 rounded-(--radius-lg)",
+          "p-5",
           className,
         )}
         {...props}
@@ -39,7 +39,7 @@ export function DialogContent({
         )}
         <div className="mt-4">{children}</div>
         <DialogPrimitive.Close
-          className="absolute top-4 right-4 rounded-(--radius-sm) p-1 text-(--color-muted) hover:bg-(--color-surface-2)"
+          className="neo-ghost neo-press absolute top-4 right-4 rounded-(--radius-sm) p-1 text-(--color-muted)"
           aria-label="Закрыть"
         >
           <X className="h-4 w-4" />
