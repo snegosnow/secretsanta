@@ -210,7 +210,7 @@ export default function DrawPage() {
       )}
 
       {phase.kind === "confirm-repeat" && (
-        <div className="flex flex-col gap-4 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-5">
+        <div className="flex flex-col gap-4 glass rounded-(--radius-lg) p-5">
           <p className="text-sm">
             Вы уже смотрели результат для «
             {result.participants.find((p) => p.id === phase.candidateId)?.name}». Показать ещё раз?
@@ -254,7 +254,7 @@ function RevealCard({
 
   if (!shown) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-8 text-center">
+      <div className="flex flex-col items-center gap-4 glass rounded-(--radius-lg) p-8 text-center">
         <p className="text-sm text-(--color-muted)">
           Убедитесь, что экран видите только вы — {giver?.name}.
         </p>
@@ -266,7 +266,7 @@ function RevealCard({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-8 text-center">
+    <div className="flex flex-col items-center gap-4 glass rounded-(--radius-lg) p-8 text-center">
       <p className="text-sm text-(--color-muted)">Вы дарите подарок</p>
       <p className="text-2xl font-semibold text-(--color-accent)">{receiver?.name}</p>
       <Button onClick={onHide}>

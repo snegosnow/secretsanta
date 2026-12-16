@@ -22,7 +22,7 @@ export function IdeaImage({ title, imageQuery }: { title: string; imageQuery?: s
 
   if (!image || failed) {
     return (
-      <div className="flex h-48 w-full items-center justify-center rounded-(--radius-md) bg-(--color-muted)/10">
+      <div className="glass flex h-48 w-full items-center justify-center rounded-(--radius-md)">
         <Gift className="h-8 w-8 text-(--color-muted)" aria-hidden />
       </div>
     );

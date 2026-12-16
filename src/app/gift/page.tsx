@@ -155,7 +155,7 @@ export default function GiftPage() {
       {step.kind === "clarify" && (
         <form
           onSubmit={handleAnswer}
-          className="flex flex-col gap-3 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-5"
+          className="flex flex-col gap-3 glass rounded-(--radius-lg) p-5"
         >
           <p className="text-sm font-medium">{step.questions[0]}</p>
           <Input
@@ -183,10 +183,7 @@ export default function GiftPage() {
       {step.kind === "ideas" && (
         <div className="flex flex-col gap-3">
           {step.ideas.map((idea) => (
-            <div
-              key={idea.title}
-              className="flex flex-col gap-2 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4"
-            >
+            <div key={idea.title} className="flex flex-col gap-2 glass rounded-(--radius-lg) p-4">
               <IdeaImage title={idea.title} imageQuery={idea.imageQuery} />
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-semibold">{idea.title}</h3>

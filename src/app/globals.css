@@ -100,6 +100,17 @@ body {
   box-shadow: 0 8px 24px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
+/* Стеклянная карточка-ссылка: добавляет мягкое цветное свечение при наведении. */
+.glass-hover {
+  transition: box-shadow 150ms ease;
+}
+.glass-hover:hover {
+  box-shadow:
+    var(--glass-shadow),
+    var(--glass-highlight),
+    0 0 28px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .glass-press {
     transition:

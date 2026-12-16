@@ -14,7 +14,7 @@ export default function HomePage() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/gift"
-          className="group flex flex-col gap-3 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-6 transition-colors hover:border-(--color-accent)"
+          className="group flex flex-col gap-3 glass rounded-(--radius-lg) p-6 glass-hover"
         >
           <Gift className="h-8 w-8 text-(--color-accent)" aria-hidden />
           <div>
@@ -27,7 +27,7 @@ export default function HomePage() {
 
         <Link
           href="/draw"
-          className="group flex flex-col gap-3 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-6 transition-colors hover:border-(--color-accent)"
+          className="group flex flex-col gap-3 glass rounded-(--radius-lg) p-6 glass-hover"
         >
           <Shuffle className="h-8 w-8 text-(--color-accent)" aria-hidden />
           <div>

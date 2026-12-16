@@ -96,10 +96,7 @@ function GiftHistorySection() {
           {items.map((entry) => {
             const isOpen = openId === entry.id;
             return (
-              <li
-                key={entry.id}
-                className="rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4"
-              >
+              <li key={entry.id} className="glass rounded-(--radius-lg) p-4">
                 <button
                   type="button"
                   className="flex w-full items-center justify-between gap-2 text-left"
@@ -192,10 +189,7 @@ function DrawHistorySection() {
           {items.map((entry) => {
             const isOpen = openId === entry.id;
             return (
-              <li
-                key={entry.id}
-                className="rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4"
-              >
+              <li key={entry.id} className="glass rounded-(--radius-lg) p-4">
                 <button
                   type="button"
                   className="flex w-full items-center justify-between gap-2 text-left"
