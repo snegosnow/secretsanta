@@ -187,7 +187,7 @@ export default function GiftPage() {
               key={idea.title}
               className="flex flex-col gap-2 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4"
             >
-              <IdeaImage title={idea.title} />
+              <IdeaImage title={idea.title} imageQuery={idea.imageQuery} />
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-semibold">{idea.title}</h3>
                 {idea.estimatedPrice !== undefined && (

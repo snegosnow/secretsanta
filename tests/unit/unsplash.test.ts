@@ -66,4 +66,33 @@ describe("searchGiftImage", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
     await expect(searchGiftImage("термокружка")).resolves.toBeNull();
   });
+
+  it("falls back to a simplified query when the full one has no results", async () => {
+    process.env.UNSPLASH_ACCESS_KEY = "test-key";
+    const fetchMock = vi.fn(async (url: string | URL) => {
+      const query = new URL(url).searchParams.get("query");
+      if (query === "wireless gaming mouse pad") {
+        return { ok: true, json: async () => ({ results: [] }) };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          results: [
+            {
+              urls: { regular: "https://images.unsplash.com/photo-2" },
+              alt_description: "a mouse pad",
+              user: { name: "Jane Doe", links: { html: "https://unsplash.com/@jane" } },
+            },
+          ],
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await searchGiftImage("wireless gaming mouse pad");
+    expect(result?.url).toBe("https://images.unsplash.com/photo-2");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(new URL(fetchMock.mock.calls[1][0] as string).searchParams.get("query")).toBe(
+      "wireless gaming",
+    );
+  });
 });

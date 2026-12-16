@@ -26,16 +26,19 @@ export function giftMockResponder(options: CompleteOptions): string {
         title: "Термокружка с гравировкой",
         description: "Практичный подарок на каждый день, подходит почти всем.",
         estimatedPrice: 90000,
+        imageQuery: "thermos mug",
       },
       {
         title: "Настольная игра",
         description: "Повод собраться компанией, подходит для совместного досуга.",
         estimatedPrice: 120000,
+        imageQuery: "board game",
       },
       {
         title: "Набор для чая/кофе",
         description: "Универсальный и приятный подарок в рамках бюджета.",
         estimatedPrice: 80000,
+        imageQuery: "coffee set",
       },
     ],
   });

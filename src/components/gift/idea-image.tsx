@@ -6,22 +6,23 @@ import { Gift } from "lucide-react";
 
 import type { GiftImageApiResponse } from "@/app/api/gift-image/route";
 
-export function IdeaImage({ title }: { title: string }) {
+export function IdeaImage({ title, imageQuery }: { title: string; imageQuery?: string }) {
   const [image, setImage] = React.useState<GiftImageApiResponse["image"]>(null);
   const [failed, setFailed] = React.useState(false);
+  const query = imageQuery ?? title;
 
   React.useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/gift-image?q=${encodeURIComponent(title)}`, { signal: controller.signal })
+    fetch(`/api/gift-image?q=${encodeURIComponent(query)}`, { signal: controller.signal })
       .then((res) => res.json() as Promise<GiftImageApiResponse>)
       .then((data) => setImage(data.image))
       .catch(() => setFailed(true));
     return () => controller.abort();
-  }, [title]);
+  }, [query]);
 
   if (!image || failed) {
     return (
-      <div className="flex h-32 w-full items-center justify-center rounded-(--radius-md) bg-(--color-muted)/10">
+      <div className="flex h-48 w-full items-center justify-center rounded-(--radius-md) bg-(--color-muted)/10">
         <Gift className="h-8 w-8 text-(--color-muted)" aria-hidden />
       </div>
     );
@@ -32,9 +33,9 @@ export function IdeaImage({ title }: { title: string }) {
       <Image
         src={image.url}
         alt={image.alt}
-        width={320}
-        height={128}
-        className="h-32 w-full rounded-(--radius-md) object-cover"
+        width={640}
+        height={360}
+        className="h-48 w-full rounded-(--radius-md) object-cover"
       />
       <figcaption className="mt-1 text-right text-[10px] text-(--color-muted)">
         Фото:{" "}

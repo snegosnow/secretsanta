@@ -13,6 +13,7 @@ export const ideasResponseSchema = z.object({
         title: z.string().min(1),
         description: z.string().min(1),
         estimatedPrice: z.number().nonnegative().optional(),
+        imageQuery: z.string().min(1).optional(),
       }),
     )
     .min(3)
