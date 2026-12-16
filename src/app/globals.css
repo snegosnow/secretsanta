@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #fbfaf7;
-  --color-surface: #f3f1ea;
-  --color-surface-2: #e9e5d8;
-  --color-border: #e0dccd;
-  --color-text: #1f231f;
-  --color-muted: #6b6f63;
-  --color-accent: #1f6f4e;
-  --color-accent-fg: #ffffff;
-  --color-danger: #b8382c;
-  --color-success: #1f6f4e;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --color-bg: #121212;
+  --color-surface: #161616;
+  --color-surface-2: #1e1e1e;
+  --color-border: #2a2a2a;
+  --color-text: #f3f3f3;
+  --color-muted: #9b9b9b;
+  --color-accent: #39ff14;
+  --color-accent-fg: #0a0a0a;
+  --color-danger: #ff5c5c;
+  --color-success: #39ff14;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Неоморфизм: светлая/тёмная стороны тени на тёмной поверхности + зелёное свечение акцента. */
+  --neo-light: rgba(255, 255, 255, 0.045);
+  --neo-dark: rgba(0, 0, 0, 0.72);
+  --neo-glow: rgba(57, 255, 20, 0.35);
 }
 
 @theme inline {
@@ -33,19 +38,6 @@
   --radius-lg: var(--radius-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #15180f;
-    --color-surface: #1c1f17;
-    --color-surface-2: #262a1e;
-    --color-border: #33372a;
-    --color-text: #f1f1ea;
-    --color-muted: #9a9e8e;
-    --color-accent: #3fae7e;
-    --color-accent-fg: #0c0f0a;
-  }
-}
-
 * {
   border-color: var(--color-border);
 }
@@ -57,4 +49,45 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Выпуклая неоморфная поверхность — карточки, кнопки в состоянии покоя. */
+.neo-raised {
+  background: var(--color-surface);
+  box-shadow:
+    7px 7px 14px var(--neo-dark),
+    -6px -6px 14px var(--neo-light);
+}
+
+/* Вдавленная поверхность — поля ввода, нажатое состояние кнопок. */
+.neo-inset {
+  background: var(--color-surface);
+  box-shadow:
+    inset 4px 4px 8px var(--neo-dark),
+    inset -4px -4px 8px var(--neo-light);
+}
+
+/* Акцентная выпуклая поверхность с мягким неоновым свечением (основные кнопки, активные состояния). */
+.neo-accent {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  box-shadow:
+    7px 7px 14px var(--neo-dark),
+    -6px -6px 14px var(--neo-light),
+    0 0 18px var(--neo-glow);
+}
+
+.neo-accent-ring {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neo-press {
+    transition:
+      box-shadow 120ms ease,
+      transform 120ms ease;
+  }
+  .neo-press:active {
+    transform: translateY(1px);
+  }
 }
