@@ -15,6 +15,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className={`${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-(--color-bg) text-(--color-text)">
+        <div className="bg-blobs" aria-hidden>
+          <div className="bg-blob bg-blob-1" />
+          <div className="bg-blob bg-blob-2" />
+        </div>
         {children}
         <Toaster position="bottom-right" richColors />
       </body>
