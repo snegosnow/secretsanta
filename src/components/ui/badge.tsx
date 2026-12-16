@@ -3,10 +3,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils/cn";
 
 const TONE_CLASSES = {
-  neutral: "neo-chip text-(--color-muted)",
-  success: "neo-chip text-(--color-success)",
-  danger: "neo-chip text-(--color-danger)",
-  accent: "neo-chip text-(--color-accent)",
+  neutral: "glass text-(--color-muted)",
+  success: "glass text-(--color-success)",
+  danger: "glass text-(--color-danger)",
+  accent: "glass text-(--color-accent)",
 } as const;
 
 export function Badge({

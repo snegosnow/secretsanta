@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils/cn";
 
 const fieldClasses = cn(
-  "neo-inset w-full rounded-(--radius-sm) border-none px-3 py-2 text-sm text-(--color-text)",
+  "glass w-full rounded-(--radius-sm) px-3 py-2 text-sm text-(--color-text)",
   "placeholder:text-(--color-muted) focus-visible:outline-2 focus-visible:outline-(--color-accent)",
   "disabled:cursor-not-allowed disabled:opacity-50",
 );

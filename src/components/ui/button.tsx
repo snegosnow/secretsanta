@@ -4,10 +4,11 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils/cn";
 
 const VARIANT_CLASSES = {
-  primary: "neo-btn-accent",
-  secondary: "neo-btn text-(--color-text)",
-  ghost: "neo-ghost text-(--color-text)",
-  danger: "neo-btn text-(--color-danger)",
+  primary: "glass-accent hover:brightness-105",
+  secondary: "glass text-(--color-text) hover:bg-(--color-surface-2)",
+  ghost:
+    "border border-transparent bg-transparent text-(--color-text) hover:border-(--color-border) hover:bg-(--color-surface)",
+  danger: "glass text-(--color-danger) hover:bg-(--color-surface-2)",
 } as const;
 
 const SIZE_CLASSES = {
@@ -33,8 +34,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       ref={ref}
       {...(asChild ? {} : { type })}
       className={cn(
-        "neo-press inline-flex items-center justify-center rounded-(--radius-sm) font-medium select-none",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "glass-press inline-flex items-center justify-center rounded-(--radius-sm) font-medium select-none",
+        "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,

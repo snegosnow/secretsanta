@@ -20,11 +20,6 @@
   --glass-border: rgba(255, 255, 255, 0.7);
   --glass-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-
-  /* Неоморфизм (устаревает в шаге 2 этого редизайна, пока используется компонентами). */
-  --neo-light: rgba(255, 255, 255, 0.045);
-  --neo-dark: rgba(0, 0, 0, 0.72);
-  --neo-glow: rgba(57, 255, 20, 0.35);
 }
 
 @theme inline {
@@ -105,99 +100,14 @@ body {
   box-shadow: 0 8px 24px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
-/* Выпуклая неоморфная поверхность — карточки, кнопки в состоянии покоя. */
-.neo-raised {
-  background: var(--color-surface);
-  box-shadow:
-    7px 7px 14px var(--neo-dark),
-    -6px -6px 14px var(--neo-light);
-}
-
-/* Вдавленная поверхность — поля ввода, нажатое состояние кнопок. */
-.neo-inset {
-  background: var(--color-surface);
-  box-shadow:
-    inset 4px 4px 8px var(--neo-dark),
-    inset -4px -4px 8px var(--neo-light);
-}
-
-/* Акцентная выпуклая поверхность с мягким неоновым свечением (основные кнопки, активные состояния). */
-.neo-accent {
-  background: var(--color-accent);
-  color: var(--color-accent-fg);
-  box-shadow:
-    7px 7px 14px var(--neo-dark),
-    -6px -6px 14px var(--neo-light),
-    0 0 18px var(--neo-glow);
-}
-
-.neo-accent-ring {
-  box-shadow: 0 0 0 1px var(--color-accent);
-}
-
-/* Компактная выпуклая поверхность для бейджей — тень легче, чем у .neo-raised. */
-.neo-chip {
-  background: var(--color-surface);
-  box-shadow:
-    3px 3px 6px var(--neo-dark),
-    -3px -3px 6px var(--neo-light);
-}
-
-/* Кнопка: выпуклая в покое, прозрачно "вдавливается" при нажатии. */
-.neo-btn {
-  background: var(--color-surface);
-  box-shadow:
-    5px 5px 10px var(--neo-dark),
-    -5px -5px 10px var(--neo-light);
-}
-.neo-btn-accent {
-  background: var(--color-accent);
-  color: var(--color-accent-fg);
-  box-shadow:
-    5px 5px 10px var(--neo-dark),
-    -5px -5px 10px var(--neo-light),
-    0 0 16px var(--neo-glow);
-}
-.neo-ghost {
-  background: transparent;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .neo-press {
+  .glass-press {
     transition:
-      box-shadow 120ms ease,
       transform 120ms ease,
+      box-shadow 120ms ease,
       background-color 120ms ease;
   }
-  .neo-press:active {
-    transform: translateY(1px);
+  .glass-press:active {
+    transform: scale(0.97);
   }
-}
-
-.neo-btn:hover {
-  box-shadow:
-    6px 6px 12px var(--neo-dark),
-    -6px -6px 12px var(--neo-light);
-}
-.neo-btn:active {
-  box-shadow:
-    inset 3px 3px 6px var(--neo-dark),
-    inset -3px -3px 6px var(--neo-light);
-}
-.neo-btn-accent:hover {
-  box-shadow:
-    6px 6px 12px var(--neo-dark),
-    -6px -6px 12px var(--neo-light),
-    0 0 22px var(--neo-glow);
-}
-.neo-btn-accent:active {
-  box-shadow:
-    inset 3px 3px 6px rgba(0, 0, 0, 0.35),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.2);
-}
-.neo-ghost:hover {
-  background: var(--color-surface);
-  box-shadow:
-    inset 2px 2px 5px var(--neo-dark),
-    inset -2px -2px 5px var(--neo-light);
 }
