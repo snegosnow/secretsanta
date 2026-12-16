@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import type { GiftApiResponse } from "@/app/api/gift/route";
 import { Badge, Button } from "@/components/ui";
+import { IdeaImage } from "@/components/gift/idea-image";
 import { Input, Textarea } from "@/components/ui/input";
 import { saveGiftIdea } from "@/lib/gift/save";
 import type { GiftIdeaOption } from "@/lib/storage/schema";
@@ -186,6 +187,7 @@ export default function GiftPage() {
               key={idea.title}
               className="flex flex-col gap-2 rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4"
             >
+              <IdeaImage title={idea.title} />
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-semibold">{idea.title}</h3>
                 {idea.estimatedPrice !== undefined && (
